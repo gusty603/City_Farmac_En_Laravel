@@ -12,8 +12,18 @@
 
     <section>
         <h2>Productos destacados</h2>
-    </section>
 
+<!-- todo lo q este dentro de x-layouts.public se insertara en layout public en $slot
+      <div class="grilla-productos">
+
+            @foreach ($productosDestacados as $producto)
+
+                <x-tarjeta-producto :producto="$producto" />
+
+            @endforeach
+
+        </div>    -->
+    </section>
 </x-layouts.public>
 </body>
 </html>

@@ -16,4 +16,63 @@ class ProductoService
                     ->take(6);
     }
 
+     public function listarCategorias()
+    {
+        return collect(config('catalogo.categorias'));
+    }
+
+        public function listarMarcas()
+    {
+        return $this->listarProductos()
+                    ->pluck('marca')
+                    ->unique()
+                    ->sort()
+                    ->values();
+    }
+  
+ public function filtrarProductos(
+        ?string $categoria,
+        ?string $subcategoria,
+        ?string $marca,
+        ?string $orden
+    )
+    {
+        $productos = $this->listarProductos();
+
+        // Filtrar por categoría
+        if ($categoria) {
+            $productos = $productos
+                ->where('categoria', $categoria);
+        }
+
+        // Filtrar por subcategoría
+        if ($subcategoria) {
+            $productos = $productos
+                ->where('subcategoria', $subcategoria);
+        }
+
+        // Filtrar por marca
+        if ($marca) {
+            $productos = $productos
+                ->where('marca', $marca);
+        }
+
+        // Ordenar productos
+        $productos = match ($orden) {
+
+            'ranking' => $productos
+                ->sortByDesc('ranking'),
+
+            'az' => $productos
+                ->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE),
+
+            'za' => $productos
+                ->sortByDesc('nombre', SORT_NATURAL | SORT_FLAG_CASE),
+
+            default => $productos
+                ->sortByDesc('destacado')
+        };
+
+        return $productos->values();
+    }
 }

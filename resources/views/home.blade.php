@@ -16,11 +16,11 @@
 <!-- todo lo q este dentro de x-layouts.public se insertara en layout public en $slot -->
       <div class="grilla-productos">
 
-            @for ($i =0 ;$i < 6; $i++)
+            @foreach ($productosDestacados as $producto)
 
-                <x-tarjeta-producto />
+                <x-tarjeta-producto :producto=$producto/>
 
-            @endfor
+            @endforeach
 
         </div>    
     </section>

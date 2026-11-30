@@ -36,6 +36,8 @@
 
         </nav>
     </header>
-    
+      <main>
+        {{ $slot }}
+    </main>
 </body>
 </html>

@@ -8,9 +8,11 @@ Route::get('/productos', [App\Http\Controllers\ProductoController::class, 'index
     ->name('productos.index');
 Route::get('/productos/{id}', [App\Http\Controllers\ProductoController::class, 'show'])
     ->name('productos.show');
-    
+
 Route::get('/contacto', [App\Http\Controllers\ContactoController::class, 'index'])
     ->name('contacto');
+Route::post('/contacto', [App\Http\Controllers\ContactoController::class, 'store'])
+    ->name('contacto.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');

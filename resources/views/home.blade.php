@@ -6,6 +6,14 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <x-layouts.public title="Inicio - City Farmac">
+
+    <h1>Bienvenido a City Farmac</h1>
+
+    <section>
+        <h2>Productos destacados</h2>
+    </section>
+
+</x-layouts.public>
 </body>
 </html>

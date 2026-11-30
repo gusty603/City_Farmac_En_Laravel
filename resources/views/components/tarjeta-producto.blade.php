@@ -10,7 +10,7 @@
 
     <p>${{ $producto['precio'] }}</p>
 
-     <p>${{ $producto['ranking'] }}</p>
+     <p>{{ $producto['ranking'] }}</p>
 
 
     <button>Ver producto</button>

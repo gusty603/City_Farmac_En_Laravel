@@ -11,18 +11,15 @@ class ProductoController extends Controller
         private ProductoService $productoService
     ) {}
 
-        public function home()
+        public function index()
     {
-        $productosDestacados = $this->productoService
-                                    ->listarDestacados();
+        $productos = $this->productoService
+                                    ->listarProductos();
 
-        return view('home', [
-            'productosDestacados' => $productosDestacados
+        return view('productos.index', [
+            'productos' => $productos
         ]);
     }
 
-     public function index()
-    {
-        return view('productos.index');
-    }
+    
 }

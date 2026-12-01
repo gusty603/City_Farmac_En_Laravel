@@ -13,7 +13,10 @@
      <p>{{ $producto['ranking'] }}</p>
 
 
-    <button>Ver producto</button>
+ <a href="{{ route('productos.show', $producto['id']) }}">
+        Ver producto
+    </a>
+
     
 
 </article>

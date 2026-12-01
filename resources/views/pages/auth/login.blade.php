@@ -13,7 +13,7 @@
         />
 
         <form method="POST"
-              action="{{ route('login.simular') }}"
+              action="{{ route('login') }}"
               class="flex flex-col gap-6">
 
             @csrf

@@ -16,6 +16,9 @@ Route::post('/contacto.enviar', [App\Http\Controllers\ContactoController::class,
 Route::post('/contacto', [App\Http\Controllers\ContactoController::class, 'store'])
     ->name('contacto.store');
 
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
+    ->name('login');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });

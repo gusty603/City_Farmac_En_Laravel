@@ -7,16 +7,18 @@
 </head>
 <body>
     <x-layouts.public>
-        
+
     <section class="contacto">
 <h1>Contáctenos</h1>
 
         <p>Complete el formulario para realizar su consulta.</p>
 
         @if (session('success'))
-            <div class="mensaje-exito">
-                {{ session('success') }}
-            </div>
+
+           <x-aviso tipo="exito">
+        {{ session('success') }}
+           </x-aviso>
+           
         @endif
 
         <form action="{{ route('contacto.enviar') }}" method="POST">

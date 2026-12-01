@@ -21,6 +21,13 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     Route::post('/registro', [App\Http\Controllers\AuthController::class, 'registrar'])
     ->name('registro');
 
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])
+        ->name('dashboard');
+
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });

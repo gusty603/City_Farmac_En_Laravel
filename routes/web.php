@@ -21,10 +21,25 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     Route::post('/registro', [App\Http\Controllers\AuthController::class, 'registrar'])
     ->name('registro');
 
+    use App\Http\Controllers\Admin\ProductoController
+    as AdminProductoController;
+
 Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])
         ->name('dashboard');
+
+    Route::resource('productos', AdminProductoController::class)
+        ->except(['show', 'destroy']);
+
+    Route::patch('/productos/{producto}/estado',
+        [AdminProductoController::class, 'cambiarEstado'])
+        ->name('productos.estado');
+
+    Route::get('/productos/{producto}/comentarios',
+        [AdminProductoController::class, 'comentarios'])
+        ->name('productos.comentarios');
+
 
 });
 

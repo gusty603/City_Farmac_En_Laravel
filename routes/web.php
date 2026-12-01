@@ -11,7 +11,7 @@ Route::get('/productos/{id}', [App\Http\Controllers\ProductoController::class, '
 
 Route::get('/contacto', [App\Http\Controllers\ContactoController::class, 'index'])
     ->name('contacto');
-Route::post('/contacto', [App\Http\Controllers\ContactoController::class, 'enviar'])
+Route::post('/contacto.enviar', [App\Http\Controllers\ContactoController::class, 'enviar'])
     ->name('contacto.enviar');
 Route::post('/contacto', [App\Http\Controllers\ContactoController::class, 'store'])
     ->name('contacto.store');

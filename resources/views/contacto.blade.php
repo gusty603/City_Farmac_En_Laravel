@@ -6,8 +6,10 @@
     <title>Document</title>
 </head>
 <body>
+    <x-layouts.public>
     <section>
-        
+
     </section>
+    </x-layouts.public>
 </body>
 </html>

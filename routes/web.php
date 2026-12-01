@@ -18,6 +18,8 @@ Route::post('/contacto', [App\Http\Controllers\ContactoController::class, 'store
 
 Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     ->name('login');
+    Route::post('/registro', [App\Http\Controllers\AuthController::class, 'registrar'])
+    ->name('registro');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');

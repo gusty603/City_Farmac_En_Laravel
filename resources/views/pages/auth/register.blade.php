@@ -8,7 +8,7 @@
         />
 
         <form method="POST"
-              action="{{ route('registro.simular') }}"
+              action="{{ route('registro') }}"
               class="flex flex-col gap-6">
 
             @csrf

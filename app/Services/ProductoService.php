@@ -29,7 +29,13 @@ class ProductoService
                     ->sort()
                     ->values();
     }
-  
+    
+    public function buscarPorId(int $id)
+    {
+        return $this->listarProductos()
+                    ->firstWhere('id', $id);
+    }
+
  public function filtrarProductos(
         ?string $categoria,
         ?string $subcategoria,

@@ -43,5 +43,15 @@ class ProductoController extends Controller
         ]);
     }
 
-    
+     public function show(int $id)
+    {
+        $producto = $this->productoService
+                         ->buscarPorId($id);
+
+        abort_if($producto === null, 404);
+
+        return view('productos.show', [
+            'producto' => $producto
+        ]);
+    }
 }

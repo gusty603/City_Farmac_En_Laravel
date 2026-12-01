@@ -33,6 +33,12 @@
                         Contáctenos
                     </a>
                 </li>
+                <li><a href="{{ route('login') }}">
+    Iniciar sesión
+</a></li>
+                <li><a href="{{ route('register') }}">
+    Registrarse
+</a></li>
             </ul>
 
         </nav>

@@ -101,17 +101,9 @@
                             Modificar
                         </a>
 
-                        <form method="POST"
-                            action="{{ route('admin.productos.estado', $producto['id']) }}">
-
-                            @csrf
-                            @method('PATCH')
-
                             <button type="submit">
                                 {{ $producto['activo'] ? 'Inactivar' : 'Activar' }}
                             </button>
-
-                        </form>
 
                         <a href="{{ route('admin.productos.comentarios', $producto['id']) }}">
                             Ver comentarios

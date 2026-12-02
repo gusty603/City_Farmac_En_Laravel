@@ -33,7 +33,7 @@
                     Dashboard
                 </a>
 
-                <a href="{{ route('admin.productos.index'}}">Productos</a>
+                <a href="{{ route('admin.productos.index')}}">Productos</a>
 
                 <a href="#">Categorías</a>
 

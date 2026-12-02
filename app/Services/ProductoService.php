@@ -81,4 +81,21 @@ class ProductoService
 
         return $productos->values();
     }
+
+    public function listarSubcategorias()
+{
+    return $this->listarProductos()
+                ->pluck('subcategoria')
+                ->filter()
+                ->unique()
+                ->sort()
+                ->values();
+}
+
+public function listarComentarios(int $id)
+{
+    $producto = $this->buscarPorId($id);
+
+    return $producto['comentarios'] ?? [];
+}
 }

@@ -23,6 +23,7 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
 
     use App\Http\Controllers\Admin\ProductoController
     as AdminProductoController;
+    use App\Http\Controllers\Admin\CategoriaController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -36,7 +37,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         [AdminProductoController::class, 'comentarios'])
         ->name('productos.comentarios');
 
+Route::get('/categorias', [CategoriaController::class, 'index'])
+    ->name('categorias.index');
 
+Route::get('/categorias/create', [CategoriaController::class, 'create'])
+    ->name('categorias.create');
+
+Route::get('/categorias/{id}/edit', [CategoriaController::class, 'edit'])
+    ->name('categorias.edit');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

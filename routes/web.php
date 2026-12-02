@@ -45,6 +45,15 @@ Route::get('/categorias/create', [CategoriaController::class, 'create'])
 
 Route::get('/categorias/{id}/edit', [CategoriaController::class, 'edit'])
     ->name('categorias.edit');
+
+ Route::get('/marcas', [MarcaController::class, 'index'])
+    ->name('marcas.index');
+
+Route::get('/marcas/create', [MarcaController::class, 'create'])
+    ->name('marcas.create');
+
+Route::get('/marcas/{id}/edit', [MarcaController::class, 'edit'])
+    ->name('marcas.edit');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

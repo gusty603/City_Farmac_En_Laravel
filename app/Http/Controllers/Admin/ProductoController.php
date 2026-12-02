@@ -30,4 +30,27 @@ class ProductoController extends Controller
         ]);
     }
 
+     public function create()
+    {
+        return view('admin.productos.create', [
+            'categorias' => $this->productoService->listarCategorias(),
+            'subcategorias' => $this->productoService->listarSubcategorias(),
+            'marcas' => $this->productoService->listarMarcas()
+        ]);
+    }
+
+    public function edit(int $producto)
+    {
+        $productoEncontrado = $this->productoService
+                                   ->buscarPorId($producto);
+
+        abort_if($productoEncontrado === null, 404);
+
+        return view('admin.productos.edit', [
+            'producto' => $productoEncontrado,
+            'categorias' => $this->productoService->listarCategorias(),
+            'subcategorias' => $this->productoService->listarSubcategorias(),
+            'marcas' => $this->productoService->listarMarcas()
+        ]);
+    }
 }

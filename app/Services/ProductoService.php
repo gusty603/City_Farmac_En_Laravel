@@ -98,4 +98,17 @@ public function listarComentarios(int $id)
 
     return $producto['comentarios'] ?? [];
 }
+
+public function filtrarAdmin(
+    ?string $categoria,
+    ?string $subcategoria
+)
+{
+    return $this->filtrarProductos(
+        $categoria,
+        $subcategoria,
+        null,
+        null
+    );
+}
 }

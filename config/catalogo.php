@@ -7,7 +7,7 @@ return [
         [
             'id' => 1,
             'nombre' => 'Paracetamol',
-            'marca' => 'Bayer',
+            'marca' => 1,
             'precio' => 3500,
             'descripcion' => 'Analgésico y antifebril utilizado para aliviar dolores leves a moderados y reducir la fiebre.',
             'ranking' => '1',
@@ -20,7 +20,7 @@ return [
         [
             'id' => 2,
             'nombre' => 'Protector solar',
-            'marca' => 'Dermaglos',
+            'marca' => 2,
             'precio' => 15000,
             'descripcion' => 'Protector solar para el cuidado diario de la piel frente a los rayos solares.',
             'ranking' => '2',
@@ -33,7 +33,7 @@ return [
         [
             'id' => 3,
             'nombre' => 'Desodorante Antitranspirante',
-            'marca' => 'Rexona',
+            'marca' => 3,
             'descripcion' => 'Desodorante antitranspirante que ayuda a controlar la transpiración y mantener una sensación de frescura durante el día.',
             'precio' => 4500,
             'ranking' => '3',
@@ -45,7 +45,7 @@ return [
          [
             'id' => 4,
             'nombre' => 'Champoo Reconstrucción',
-            'marca' => 'Dove',
+            'marca' => 4,
             'precio' => 5500,
             'descripcion' => 'Shampoo diseñado para el cuidado del cabello dañado, aportando suavidad, brillo y ayudando a reducir el quiebre.',
             'ranking' => '4',
@@ -57,7 +57,7 @@ return [
          [
             'id' => 5,
             'nombre' => 'Perfume para Hombre',
-            'marca' => 'Caralina Herrera',
+            'marca' => 5,
             'precio' => 15500,
              'descripcion' => 'Fragancia masculina elegante y sofisticada, ideal para ocasiones especiales y uso cotidiano.',
             'ranking' => '4',
@@ -69,7 +69,7 @@ return [
          [
             'id' => 6,
             'nombre' => 'Actron Rapida Acción',
-            'marca' => 'Bayer',
+            'marca' => 1,
             'precio' => 4500,
             'descripcion' => 'Medicamento a base de ibuprofeno indicado para el alivio del dolor, la inflamación y la fiebre.',
             'ranking' => '5',
@@ -81,7 +81,7 @@ return [
        [   
             'id' => 7,
             'nombre' => 'Crema Hidratación Diaria',
-            'marca' => 'Dermaglós',
+            'marca' => 2,
             'precio' => 4500,
             'descripcion' => 'Crema de uso diario que ayuda a mantener la piel hidratada, suave y protegida de la resequedad.',
             'ranking' => '5',
@@ -93,7 +93,7 @@ return [
       [
             'id' => 8,
             'nombre' => 'Perfume Intenso',
-            'marca' => 'Dolce Gabbana',
+            'marca' => 6,
             'precio' => 4500,
             'descripcion' => 'Fragancia masculina de carácter intenso y sofisticado, ideal para quienes buscan un aroma con personalidad.',
             'ranking' => '3',
@@ -163,5 +163,45 @@ return [
         'activo' => true
     ]
 
-]
+],
+ 'marcas' => [
+
+        [
+            'id' => 1,
+            'nombre' => 'Bayer',
+            'activo' => true
+        ],
+
+        [
+            'id' => 2,
+            'nombre' => 'Dermaglós',
+            'activo' => true
+        ],
+
+        [
+            'id' => 3,
+            'nombre' => 'Rexona',
+            'activo' => true
+        ],
+
+        [
+            'id' => 4,
+            'nombre' => 'Dove',
+            'activo' => true
+        ],
+
+        [
+            'id' => 5,
+            'nombre' => 'Carolina Herrera',
+            'activo' => true
+        ],
+
+        [
+            'id' => 6,
+            'nombre' => 'Dolce Gabbana',
+            'activo' => true
+        ]
+
+    ]
+
 ];

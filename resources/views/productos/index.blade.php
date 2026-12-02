@@ -6,148 +6,166 @@
     <title>Document</title>
 </head>
 <body>
-    <x-layouts.public>
+  <x-layouts.admin>
 
-    <h1>Listado de productos</h1>
+    <h1>Gestión de productos</h1>
 
-     <div class="catalogo">
+    <a href="{{ route('admin.productos.create') }}">
+        + Nuevo producto
+    </a>
 
-        <!-- MENÚ LATERAL -->
-        <aside class="filtros">
+    <!-- FILTROS -->
 
-            <h2>Categorías</h2>
+    <form action="{{ route('admin.productos.index') }}"
+          method="GET"
+          class="filtros-admin">
 
-            <a href="{{ route('productos.index', request()->only('marca', 'orden')) }}">
-                Todas las categorías
-            </a>
+        <label for="categoria">Categoría</label>
+
+        <select name="categoria" id="categoria">
+
+            <option value="">Todas las categorías</option>
 
             @foreach ($categorias as $categoria => $subcategorias)
 
-                <details @if($categoriaSeleccionada === $categoria) open @endif>
+                <option value="{{ $categoria }}"
+                    @selected(request('categoria') === $categoria)>
 
-                    <summary>{{ $categoria }}</summary>
+                    {{ $categoria }}
 
-                    <a href="{{ route('productos.index', array_merge(
-                        request()->only('marca', 'orden'),
-                        ['categoria' => $categoria]
-                    )) }}">
-                        Ver todos
-                    </a>
-
-                    @foreach ($subcategorias as $subcategoria)
-
-                        <a href="{{ route('productos.index', array_merge(
-                            request()->only('marca', 'orden'),
-                            [
-                                'categoria' => $categoria,
-                                'subcategoria' => $subcategoria
-                            ]
-                        )) }}">
-                            {{ $subcategoria }}
-                        </a>
-
-                    @endforeach
-
-                </details>
+                </option>
 
             @endforeach
 
-            <h2>Filtros</h2>
+        </select>
 
-            <form action="{{ route('productos.index') }}"
-                  method="GET">
 
-                <input type="hidden"
-                       name="categoria"
-                       value="{{ $categoriaSeleccionada }}">
+        <label for="subcategoria">Subcategoría</label>
 
-                <input type="hidden"
-                       name="subcategoria"
-                       value="{{ $subcategoriaSeleccionada }}">
+        <select name="subcategoria" id="subcategoria">
 
-                <label for="marca">Marca</label>
+            <option value="">Todas las subcategorías</option>
 
-                <select name="marca" id="marca">
+            @foreach ($categorias as $categoria => $subcategorias)
 
-                    <option value="">Todas las marcas</option>
+                <optgroup label="{{ $categoria }}">
 
-                    @foreach ($marcas as $marca)
+                    @foreach ($subcategorias as $subcategoria)
 
-                        <option value="{{ $marca }}"
-                            @selected($marcaSeleccionada === $marca)>
+                        <option value="{{ $subcategoria }}"
+                            @selected(request('subcategoria') === $subcategoria)>
 
-                            {{ $marca }}
+                            {{ $subcategoria }}
 
                         </option>
 
                     @endforeach
 
-                </select>
+                </optgroup>
 
-                <label for="orden">Ordenar por</label>
+            @endforeach
 
-                <select name="orden" id="orden">
-
-                    <option value="destacados"
-                        @selected($ordenSeleccionado === 'destacados')>
-                        Destacados
-                    </option>
-
-                    <option value="ranking"
-                        @selected($ordenSeleccionado === 'ranking')>
-                        Ranqueados mayor a menor
-                    </option>
-
-                    <option value="az"
-                        @selected($ordenSeleccionado === 'az')>
-                        A-Z
-                    </option>
-
-                    <option value="za"
-                        @selected($ordenSeleccionado === 'za')>
-                        Z-A
-                    </option>
-
-                </select>
-
-                <button type="submit">
-                    Aplicar filtros
-                </button>
-
-                <a href="{{ route('productos.index') }}">
-                    Limpiar filtros
-                </a>
-
-            </form>
-
-        </aside>
-
-        <!-- LISTADO DE PRODUCTOS -->
-        <section class="listado-productos">
-
-            <p>{{ $productos->count() }} productos encontrados</p>
-
-            <div class="grilla-productos">
-
-                @forelse ($productos as $producto)
-
-                    <x-tarjeta-producto :producto="$producto" />
-
-                @empty
-
-                    <p class="estado-vacio">
-                        No hay productos para mostrar
-                    </p>
-
-                @endforelse
-
-            </div>
-
-        </section>
-
-    </div>
+        </select>
 
 
-</x-layouts.public>
+        <button type="submit">
+            Filtrar
+        </button>
+
+        <a href="{{ route('admin.productos.index') }}">
+            Limpiar filtros
+        </a>
+
+    </form>
+
+
+    <!-- TABLA DE PRODUCTOS -->
+
+    <p>{{ $productos->count() }} productos encontrados</p>
+
+    <table class="tabla-productos">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Subcategoría</th>
+                <th>Marca</th>
+                <th>Destacado</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @forelse ($productos as $producto)
+
+                <tr>
+
+                    <td>{{ $producto['id'] }}</td>
+
+                    <td>{{ $producto['nombre'] }}</td>
+
+                    <td>{{ $producto['descripcion'] }}</td>
+
+                    <td>${{ $producto['precio'] }}</td>
+
+                    <td>{{ $producto['categoria'] }}</td>
+
+                    <td>{{ $producto['subcategoria'] }}</td>
+
+                    <td>{{ $producto['marca'] }}</td>
+
+                    <td>
+                        {{ $producto['destacado'] ? 'Sí' : 'No' }}
+                    </td>
+
+                    <td>
+                        {{ ($producto['activo'] ?? true)
+                            ? 'Activo' : 'Inactivo' }}
+                    </td>
+
+                    <td class="acciones-producto">
+
+                        <a href="{{ route('admin.productos.edit', $producto['id']) }}">
+                            Modificar
+                        </a>
+
+                        <button type="button" disabled>
+
+                            {{ ($producto['activo'] ?? true)
+                                ? 'Inactivar' : 'Activar' }}
+
+                        </button>
+
+                        <a href="{{ route('admin.productos.comentarios', $producto['id']) }}">
+                            Ver comentarios
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            @empty
+
+                <tr>
+                    <td colspan="10">
+                        No hay productos para mostrar.
+                    </td>
+                </tr>
+
+            @endforelse
+
+        </tbody>
+
+    </table>
+
+</x-layouts.admin>
 </body>
 </html>

@@ -22,22 +22,30 @@
 
         <label for="categoria">Categoría</label>
 
-        <select name="categoria" id="categoria">
+     <select name="subcategoria">
 
-            <option value="">Todas las categorías</option>
+    <option value="">Todas las subcategorías</option>
 
-            @foreach ($categorias as $categoria => $subcategorias)
+    @foreach ($categorias as $categoria => $subcategorias)
 
-                <option value="{{ $categoria }}"
-                    @selected(request('categoria') === $categoria)>
+        <optgroup label="{{ $categoria }}">
 
-                    {{ $categoria }}
+            @foreach ($subcategorias as $subcategoria)
+
+                <option value="{{ $subcategoria }}"
+                    @selected(request('subcategoria') == $subcategoria)>
+
+                    {{ $subcategoria }}
 
                 </option>
 
             @endforeach
 
-        </select>
+        </optgroup>
+
+    @endforeach
+
+</select>
 
 
         <label for="subcategoria">Subcategoría</label>

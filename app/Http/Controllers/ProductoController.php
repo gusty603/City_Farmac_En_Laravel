@@ -22,8 +22,8 @@ class ProductoController extends Controller
 
     return view('productos.index', [
         'productos' => $productos,
-        'categorias' => $this->productoService->obtenerCategorias(),
-        'marcas' => $this->productoService->obtenerMarcas()
+        'categorias' => $this->productoService->listarCategorias(),
+        'marcas' => $this->productoService->listarMarcas()
     ]);
 }
 

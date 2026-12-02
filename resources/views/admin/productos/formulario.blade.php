@@ -43,10 +43,10 @@
 
     @foreach ($subcategorias as $subcategoria)
 
-        <option value="{{ $subcategoria['id'] }}"
-            @selected(old('subcategoria', $producto['subcategoria_id'] ?? '') == $subcategoria['id'])>
+        <option value="{{ $subcategoria }}"
+            @selected(old('subcategoria', $producto['subcategoria] ?? '') == $subcategoria)>
 
-            {{ $subcategoria['nombre'] }}
+            {{ $subcategoria }}
 
         </option>
 
@@ -62,10 +62,10 @@
 
     @foreach ($marcas as $marca)
 
-        <option value="{{ $marca['id'] }}"
-            @selected(old('marca', $producto['marca_id'] ?? '') == $marca['id'])>
+        <option value="{{ $marca }}"
+            @selected(old('marca', $producto['marca'] ?? '') == $marca)>
 
-            {{ $marca['nombre'] }}
+            {{ $marca }}
 
         </option>
 

@@ -12,7 +12,8 @@ return [
             'ranking' => '1',
             'categoria' => 'Medicamentos',
             'subcategoria' => 'Analgésicos',
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ],
 
         [
@@ -23,7 +24,8 @@ return [
             'ranking' => '2',
             'categoria' => 'Cuidado Personal',
             'subcategoria' => 'Proteccion solar', 
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ],
 
         [
@@ -34,7 +36,8 @@ return [
             'ranking' => '3',
             'categoria' => 'Cuidado Personal',
             'subcategoria' => 'Antitranspirante',
-            'destacado' => false
+            'destacado' => false,
+            'activo' => false
         ],
          [
             'id' => 4,
@@ -44,7 +47,8 @@ return [
             'ranking' => '4',
             'categoria' => 'Cuidado Personal',
             'subcategoria' => 'Champoo',
-            'destacado' => false
+            'destacado' => false,
+            'activo' => false
         ],
          [
             'id' => 5,
@@ -54,7 +58,8 @@ return [
             'ranking' => '4',
             'categoria' => 'Perfumes',
             'subcategoria' => 'hombre',
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ],
          [
             'id' => 6,
@@ -64,7 +69,8 @@ return [
             'ranking' => '5',
             'categoria' => 'Medicamentos',
             'subcategoria' => 'Analgésicos',
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ],
        [   
             'id' => 7,
@@ -74,7 +80,8 @@ return [
             'ranking' => '5',
             'categoria' => 'Cuidado personal',
             'subcategoria' => 'Hidratante',
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ],
       [
             'id' => 8,
@@ -84,7 +91,8 @@ return [
             'ranking' => '3',
             'categoria' => 'Perfumes',
             'subcategoria' => 'hombre',
-            'destacado' => true
+            'destacado' => true,
+            'activo' => true
         ]
 
     ]

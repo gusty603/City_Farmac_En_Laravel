@@ -35,7 +35,9 @@
 
                 <a href="{{ route('admin.productos.index')}}">Productos</a>
 
-                <a href="#">Categorías</a>
+                <a href="{{ route('admin.categorias.index') }}">
+    Categorías
+</a>
 
                 <a href="#">Marcas</a>
 

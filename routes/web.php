@@ -30,11 +30,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('dashboard');
 
     Route::resource('productos', AdminProductoController::class)
-        ->except(['show', 'destroy']);
-
-    Route::patch('/productos/{producto}/estado',
-        [AdminProductoController::class, 'cambiarEstado'])
-        ->name('productos.estado');
+        ->only(['index', 'edit','create']);
 
     Route::get('/productos/{producto}/comentarios',
         [AdminProductoController::class, 'comentarios'])

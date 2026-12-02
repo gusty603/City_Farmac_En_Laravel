@@ -11,8 +11,8 @@ return [
             'precio' => 3500,
             'descripcion' => 'Analgésico y antifebril utilizado para aliviar dolores leves a moderados y reducir la fiebre.',
             'ranking' => '1',
-            'categoria' => 'Medicamentos',
-            'subcategoria' => 'Analgésicos',
+            'categoria' => 1,
+            'subcategoria' => 4,
             'destacado' => true,
             'activo' => true
         ],
@@ -24,8 +24,8 @@ return [
             'precio' => 15000,
             'descripcion' => 'Protector solar para el cuidado diario de la piel frente a los rayos solares.',
             'ranking' => '2',
-            'categoria' => 'Cuidado Personal',
-            'subcategoria' => 'Proteccion solar', 
+            'categoria' => 2,
+            'subcategoria' => 5, 
             'destacado' => true,
             'activo' => true
         ],
@@ -37,8 +37,8 @@ return [
             'descripcion' => 'Desodorante antitranspirante que ayuda a controlar la transpiración y mantener una sensación de frescura durante el día.',
             'precio' => 4500,
             'ranking' => '3',
-            'categoria' => 'Cuidado Personal',
-            'subcategoria' => 'Antitranspirante',
+            'categoria' => 2,
+            'subcategoria' =>6,
             'destacado' => false,
             'activo' => false
         ],
@@ -49,8 +49,8 @@ return [
             'precio' => 5500,
             'descripcion' => 'Shampoo diseñado para el cuidado del cabello dañado, aportando suavidad, brillo y ayudando a reducir el quiebre.',
             'ranking' => '4',
-            'categoria' => 'Cuidado Personal',
-            'subcategoria' => 'Champoo',
+            'categoria' => 2,
+            'subcategoria' => 7,
             'destacado' => false,
             'activo' => false
         ],
@@ -61,8 +61,8 @@ return [
             'precio' => 15500,
              'descripcion' => 'Fragancia masculina elegante y sofisticada, ideal para ocasiones especiales y uso cotidiano.',
             'ranking' => '4',
-            'categoria' => 'Perfumes',
-            'subcategoria' => 'hombre',
+            'categoria' => 3,
+            'subcategoria' => 9,
             'destacado' => true,
             'activo' => true
         ],
@@ -73,8 +73,8 @@ return [
             'precio' => 4500,
             'descripcion' => 'Medicamento a base de ibuprofeno indicado para el alivio del dolor, la inflamación y la fiebre.',
             'ranking' => '5',
-            'categoria' => 'Medicamentos',
-            'subcategoria' => 'Analgésicos',
+            'categoria' => 1,
+            'subcategoria' => 4,
             'destacado' => true,
             'activo' => true
         ],
@@ -85,8 +85,8 @@ return [
             'precio' => 4500,
             'descripcion' => 'Crema de uso diario que ayuda a mantener la piel hidratada, suave y protegida de la resequedad.',
             'ranking' => '5',
-            'categoria' => 'Cuidado personal',
-            'subcategoria' => 'Hidratante',
+            'categoria' => 2,
+            'subcategoria' => 8,
             'destacado' => true,
             'activo' => true
         ],
@@ -97,12 +97,71 @@ return [
             'precio' => 4500,
             'descripcion' => 'Fragancia masculina de carácter intenso y sofisticado, ideal para quienes buscan un aroma con personalidad.',
             'ranking' => '3',
-            'categoria' => 'Perfumes',
-            'subcategoria' => 'hombre',
+            'categoria' => 3,
+            'subcategoria' => 9,
             'destacado' => true,
             'activo' => true
         ]
 
+    ],
+
+
+'categorias' => [
+
+    [
+        'id' => 1,
+        'nombre' => 'Medicamentos',
+        'padre_id' => null,
+        'activo' => true
+    ],
+    [
+        'id' => 2,
+        'nombre' => 'Cuidado Personal',
+        'padre_id' => null,
+        'activo' => true
+    ],
+    [
+        'id' => 3,
+        'nombre' => 'Perfumes',
+        'padre_id' => null,
+        'activo' => true
+    ],
+    [
+        'id' => 4,
+        'nombre' => 'Analgésicos',
+        'padre_id' => 1,
+        'activo' => true
+    ],
+    [
+        'id' => 5,
+        'nombre' => 'Proteccion solar',
+        'padre_id' => 2,
+        'activo' => true
+    ],
+    [
+        'id' => 6,
+        'nombre' => 'Antitranspirante',
+        'padre_id' => 2,
+        'activo' => true
+    ],
+    [
+        'id' => 7,
+        'nombre' => 'Champoo',
+        'padre_id' => 2,
+        'activo' => true
+    ],
+    [
+        'id' => 8,
+        'nombre' => 'Hidratante',
+        'padre_id' => 2,
+        'activo' => true
+    ],
+    [
+        'id' => 9,
+        'nombre' => 'hombre',
+        'padre_id' => 3,
+        'activo' => true
     ]
 
+]
 ];

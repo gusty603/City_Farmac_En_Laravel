@@ -2,7 +2,7 @@
 
     <h1>Registrar producto</h1>
 
-    <form action="{{ route('admin.productos.store') }}"
+    <form action="{{ route('admin.productos.create') }}"
           method="POST"
           class="formulario-producto">
 

@@ -2,7 +2,7 @@
 
     <h1>Modificar producto</h1>
 
-    <form action="{{ route('admin.productos.update', $producto['id']) }}"
+    <form action="{{ route('admin.productos.edit', $producto['id']) }}"
           method="POST"
           class="formulario-producto">
 

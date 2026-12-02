@@ -39,10 +39,10 @@
 
             @foreach ($subcategorias as $subcategoria)
 
-                <option value="{{ $subcategoria['id'] }}"
-                    @selected(request('subcategoria') == $subcategoria['id'])>
+                <option value="{{ $subcategoria }}"
+                    @selected(request('subcategoria') == $subcategoria)>
 
-                    {{ $subcategoria['nombre'] }}
+                    {{ $subcategoria }}
 
                 </option>
 

@@ -202,6 +202,62 @@ return [
             'activo' => true
         ]
 
+    ],
+'comentarios' => [
+
+    [
+        'id' => 1,
+        'producto_id' => 1,
+        'comentario' => 'Muy buen producto.',
+        'ranking' => 5,
+        'fecha' => '2026-11-25',
+        'activo' => true
+    ],
+
+    [
+        'id' => 2,
+        'producto_id' => 2,
+        'comentario' => 'Excelente calidad, lo recomiendo.',
+        'ranking' => 4,
+        'fecha' => '2026-11-26',
+        'activo' => true
+    ],
+
+    [
+        'id' => 3,
+        'producto_id' => 3,
+        'comentario' => 'No cumplió con mis expectativas.',
+        'ranking' => 2,
+        'fecha' => '2026-11-27',
+        'activo' => false
+    ],
+
+    [
+        'id' => 4,
+        'producto_id' => 5,
+        'comentario' => 'Muy buena fragancia.',
+        'ranking' => 5,
+        'fecha' => '2026-11-28',
+        'activo' => true
+    ],
+
+    [
+        'id' => 5,
+        'producto_id' => 2,
+        'comentario' => 'Buena relación entre precio y calidad.',
+        'ranking' => 4,
+        'fecha' => '2026-11-29',
+        'activo' => false
+    ],
+
+    [
+        'id' => 6,
+        'producto_id' => 8,
+        'comentario' => 'Me gustó mucho el aroma.',
+        'ranking' => 5,
+        'fecha' => '2026-11-30',
+        'activo' => true
     ]
 
+]
 ];

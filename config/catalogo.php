@@ -306,20 +306,6 @@ return [
 
     [
         'id' => 2,
-        'nombre' => 'Gestor de productos',
-        'permisos' => [1, 2, 3, 4],
-        'activo' => true
-    ],
-
-    [
-        'id' => 3,
-        'nombre' => 'Moderador',
-        'permisos' => [1, 5],
-        'activo' => true
-    ],
-
-    [
-        'id' => 4,
         'nombre' => 'Cliente',
         'permisos' => [],
         'activo' => true

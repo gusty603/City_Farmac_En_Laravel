@@ -24,6 +24,7 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     use App\Http\Controllers\Admin\ProductoController
     as AdminProductoController;
     use App\Http\Controllers\Admin\CategoriaController;
+    use App\Http\Controllers\Admin\MarcaController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 

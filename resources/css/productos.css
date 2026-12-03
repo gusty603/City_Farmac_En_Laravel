@@ -38,3 +38,30 @@
 .menu-categorias li {
     margin: 10px 0;
 }
+.contenido-catalogo {
+    flex: 1;
+    min-width: 0;
+}
+.filtros-productos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.filtros-productos select {
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+.filtros-productos button {
+    padding: 8px 15px;
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.filtros-productos a {
+    color: #333;
+}

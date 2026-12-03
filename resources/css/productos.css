@@ -1,0 +1,40 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+.catalogo-productos {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+.menu-categorias {
+    width: 220px;
+    background-color: #f2f2f2;
+    padding: 15px;
+    align-self: flex-start;
+}
+.menu-categorias h2 {
+    margin-bottom: 15px;
+}
+
+.menu-categorias a {
+    text-decoration: none;
+    color: #333;
+}
+.menu-categorias details {
+    margin: 15px 0;
+}
+
+.menu-categorias summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+.menu-categorias ul {
+    list-style: none;
+    padding-left: 15px;
+}
+
+.menu-categorias li {
+    margin: 10px 0;
+}

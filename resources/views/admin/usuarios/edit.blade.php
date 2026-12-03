@@ -37,10 +37,10 @@
 
             @foreach ($perfiles as $perfil)
 
-                <option value="{{ $perfil }}"
-                    @selected($usuario['perfil'] === $perfil)>
+                <option value="{{ $perfil['id'] }}"
+                    @selected($usuario['perfil'] == $perfil['id'])>
 
-                    {{ $perfil }}
+                    {{ $perfil['nombre'] }}
 
                 </option>
 

@@ -39,8 +39,8 @@
 
             @foreach ($perfiles as $perfil)
 
-                <option value="{{ $perfil }}">
-                    {{ $perfil }}
+                <option value="{{ $perfil['id'] }}">
+                    {{ $perfil['nombre'] }}
                 </option>
 
             @endforeach

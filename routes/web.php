@@ -25,6 +25,7 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     as AdminProductoController;
     use App\Http\Controllers\Admin\CategoriaController;
     use App\Http\Controllers\Admin\MarcaController;
+    use App\Http\Controllers\Admin\ComentarioController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -55,6 +56,9 @@ Route::get('/marcas/create', [MarcaController::class, 'create'])
 
 Route::get('/marcas/{id}/edit', [MarcaController::class, 'edit'])
     ->name('marcas.edit');
+
+   Route::get('/comentarios', [ComentarioController::class, 'index'])
+    ->name('comentarios.index'); 
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

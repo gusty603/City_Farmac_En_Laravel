@@ -35,7 +35,7 @@
                         <li>
                             <a href="{{ route('productos.index', [
                             'categoria' => $categoria['id'],
-                            'marca' => request('marca'),
+                             'marca' => request('marca'),
                             'orden' => request('orden')
                         ]) }}">
                                 Ver todos
@@ -46,10 +46,10 @@
 
                             <li>
                                 <a href="{{ route('productos.index', [
-                                'categoria' => $categoria['nombre'],
-                                'subcategoria' => $subcategoria,
-                                'marca' => request('marca'),
-                                'orden' => request('orden')
+                                'categoria' => $categoria['id'],
+                                'subcategoria' => $subcategoria['id'],
+                                 'marca' => request('marca'),
+                                    'orden' => request('orden')
                                 ]) }}">
 
                                     {{ $subcategoria['nombre'] }}
@@ -94,13 +94,14 @@
 
                     @foreach ($marcas as $marca)
 
-                        <option value="{{ $marca }}"
-                            @selected(request('marca') == $marca)>
+                     @if ($marca['activo'])
+                        <option value="{{ $marca['id'] }}"
+                            @selected(request('marca') == $marca['id'])>
 
-                            {{ $marca }}
+                            {{ $marca['nombre'] }}
 
                         </option>
-
+     @endif
                     @endforeach
 
                 </select>

@@ -37,14 +37,13 @@ class ProductoService
     }
 
  public function filtrarProductos(
-        ?string $categoria,
-        ?string $subcategoria,
-        ?string $marca,
-        ?string $orden
+        ?string $categoria = null,
+        ?string $subcategoria = null,
+        ?string $marca = null,
+        ?string $orden = 'destacados'
     )
     {
         $productos = $this->listarProductos();
-
         // Filtrar por categoría
         if ($categoria) {
             $productos = $productos
@@ -67,7 +66,7 @@ class ProductoService
         $productos = match ($orden) {
 
             'ranking' => $productos
-                ->sortByDesc('ranking'),
+                ->sortByDesc( fn($producto) => (float) $producto['ranking']),
 
             'az' => $productos
                 ->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE),

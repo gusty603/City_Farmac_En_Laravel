@@ -11,19 +11,27 @@ class ProductoController extends Controller
         private ProductoService $productoService
     ) {}
 
-     public function index(Request $request)
+public function index(Request $request)
 {
+    $categoria = $request->integer('categoria');
+    $subcategoria = $request->integer('subcategoria');
+    $marca = $request->integer('marca');
+    $orden = $request->input('orden', 'destacados');
+
     $productos = $this->productoService->filtrarProductos(
-        $request->input('categoria'),
-        $request->input('subcategoria'),
-        $request->input('marca'),
-        $request->input('orden', 'destacados')
+        $categoria,
+        $subcategoria,
+        $marca,
+        $orden
     );
+
+    $categorias = config('catalogo.categorias');
+    $marcas = config('catalogo.marcas');
 
     return view('productos.index', [
         'productos' => $productos,
-        'categorias' => $this->productoService->listarCategorias(),
-        'marcas' => $this->productoService->listarMarcas()
+        'categorias' => $categorias,
+        'marcas' => $marcas
     ]);
 }
 

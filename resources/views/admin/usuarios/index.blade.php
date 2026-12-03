@@ -31,7 +31,7 @@
 
                     <td>{{ $usuario['id'] }}</td>
 
-                    <td>{{ $usuario['nombre'] }}</td>
+                    <td>{{ $usuario['perfil_nombre'] }}</td>
 
                     <td>{{ $usuario['email'] }}</td>
 

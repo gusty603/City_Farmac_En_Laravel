@@ -39,6 +39,8 @@
 
                 <a href="{{ route('admin.marcas.index') }}">Marcas</a>
 
+                <a href="{{ route('admin.comentarios.index') }}">Comentarios</a>
+
                 <a href="{{ route('login') }}">
                     Volver al login
                 </a>

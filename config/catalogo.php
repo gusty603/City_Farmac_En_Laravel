@@ -266,7 +266,7 @@ return [
         'id' => 1,
         'nombre' => 'Administrador',
         'email' => 'admin@cityfarmac.example',
-        'perfil' => 'ADMIN',
+        'perfil' => 1,
         'activo' => true
     ],
 
@@ -274,7 +274,7 @@ return [
         'id' => 2,
         'nombre' => 'Juan Pérez',
         'email' => 'juan@example.com',
-        'perfil' => 'CLIENTE',
+        'perfil' => 2,
         'activo' => true
     ],
 
@@ -282,7 +282,7 @@ return [
         'id' => 3,
         'nombre' => 'María López',
         'email' => 'maria@example.com',
-        'perfil' => 'CLIENTE',
+        'perfil' => 2,
         'activo' => true
     ],
 
@@ -290,7 +290,7 @@ return [
         'id' => 4,
         'nombre' => 'Carlos Gómez',
         'email' => 'carlos@example.com',
-        'perfil' => 'CLIENTE',
+        'perfil' => 2,
         'activo' => false
     ]
 

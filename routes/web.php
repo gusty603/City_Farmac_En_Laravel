@@ -27,6 +27,7 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'ingresar'])
     use App\Http\Controllers\Admin\MarcaController;
     use App\Http\Controllers\Admin\ComentarioController;
     use App\Http\Controllers\Admin\UsuarioController;
+    use App\Http\Controllers\Admin\PerfilController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -68,7 +69,16 @@ Route::get('/usuarios/create', [UsuarioController::class, 'create'])
     ->name('usuarios.create');
 
 Route::get('/usuarios/{id}/edit', [UsuarioController::class, 'edit'])
-    ->name('usuarios.edit'); 
+    ->name('usuarios.edit');
+    
+  Route::get('/perfiles', [PerfilController::class, 'index'])
+    ->name('perfiles.index');
+
+Route::get('/perfiles/create', [PerfilController::class, 'create'])
+    ->name('perfiles.create');
+
+Route::get('/perfiles/{id}/edit', [PerfilController::class, 'edit'])
+    ->name('perfiles.edit');  
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

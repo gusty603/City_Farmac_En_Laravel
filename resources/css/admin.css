@@ -1,0 +1,30 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+header{
+    background-color:cornflowerblue;
+    padding-top: 10px;
+}
+header h2{
+    text-align: center;
+    font-size: 30px;
+}
+.menu-admin{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 20px;
+    
+}
+.menu-admin nav  a{
+    color: rgb(18, 18, 154);
+    font-size: 20px;
+    text-decoration: none;
+    margin: 0 5px;
+    ;
+}
+main{
+    width: 90%;
+    margin: 0 auto;
+}

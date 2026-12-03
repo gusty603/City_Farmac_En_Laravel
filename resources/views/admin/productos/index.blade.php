@@ -38,11 +38,11 @@
             <option value="">Todas las subcategorías</option>
 
             @foreach ($subcategorias as $subcategoria)
+    
+                <option value="{{ $subcategoria['id'] }}"
+                    @selected(request('subcategoria') == $subcategoria['id'])>
 
-                <option value="{{ $subcategoria }}"
-                    @selected(request('subcategoria') == $subcategoria)>
-
-                    {{ $subcategoria }}
+                    {{ $subcategoria ['nombre']}}
 
                 </option>
 

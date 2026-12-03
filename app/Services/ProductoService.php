@@ -18,16 +18,16 @@ class ProductoService
 
      public function listarCategorias()
     {
-        return collect(config('catalogo.categorias'));
+        return collect(config('catalogo.categorias'))
+        ->whereNull('padre_id')
+        ->values();;
     }
 
         public function listarMarcas()
     {
-        return $this->listarProductos()
-                    ->pluck('marca')
-                    ->unique()
-                    ->sort()
-                    ->values();
+        return collect(config('catalogo.marcas'))
+                ->sortBy('nombre')
+                ->values();
     }
     
     public function buscarPorId(int $id)
@@ -83,11 +83,9 @@ class ProductoService
 
     public function listarSubcategorias()
 {
-    return $this->listarProductos()
-                ->pluck('subcategoria')
-                ->filter()
-                ->unique()
-                ->sort()
+   return collect(config('catalogo.categorias'))
+                ->whereNotNull('padre_id')
+                ->sortBy('nombre')
                 ->values();
 }
 

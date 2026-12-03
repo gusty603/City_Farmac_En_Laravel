@@ -1,3 +1,4 @@
+
 <label for="nombre">Nombre</label>
 
 <input type="text" name="nombre" id="nombre"
@@ -20,12 +21,9 @@
 
 <select name="categoria" id="categoria" required>
 
-    <option value="">Seleccione una categoría</option>
-
     @foreach ($categorias as $categoria)
 
-        <option value="{{ $categoria['id'] }}"
-            @selected(old('categoria', $producto['categoria_id'] ?? '') == $categoria['id'])>
+        <option value="{{ $categoria['id'] }}">
 
             {{ $categoria['nombre'] }}
 
@@ -39,14 +37,11 @@
 
 <select name="subcategoria" id="subcategoria">
 
-    <option value="">Seleccione una subcategoría</option>
-
     @foreach ($subcategorias as $subcategoria)
 
-        <option value="{{ $subcategoria }}"
-            @selected(old('subcategoria', $producto['subcategoria] ?? '') == $subcategoria)>
+        <option value="{{ $subcategoria['id'] }}">
 
-            {{ $subcategoria }}
+            {{ $subcategoria['nombre'] }}
 
         </option>
 
@@ -62,10 +57,9 @@
 
     @foreach ($marcas as $marca)
 
-        <option value="{{ $marca }}"
-            @selected(old('marca', $producto['marca'] ?? '') == $marca)>
+        <option value="{{ $marca['id'] }}">
 
-            {{ $marca }}
+            {{ $marca['nombre'] }}
 
         </option>
 

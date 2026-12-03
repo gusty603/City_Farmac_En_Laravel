@@ -43,6 +43,8 @@
 
                 <a href="{{ route('admin.usuarios.index') }}">Usuarios</a>
 
+                <a href="{{ route('admin.perfiles.index') }}">Perfiles</a>
+
                 <a href="{{ route('login') }}">
                     Volver al login
                 </a>

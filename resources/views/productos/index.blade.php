@@ -23,45 +23,46 @@
                 Todos los productos
             </a>
 
-            @foreach ($categorias as $categoria => $subcategorias)
+            @foreach ($categorias as $categoria)
+               @if ($categoria['padre_id'] == null && $categoria['activo'])
 
-                <details @if(request('categoria') == $categoria) open @endif>
+                <details @if(request('categoria') == $categoria['id']) open @endif>
 
-                    <summary>{{ $categoria }}</summary>
+                    <summary>{{ $categoria ['nombre']}}</summary>
 
                     <ul>
 
                         <li>
-                            <a href="{{ route('productos.index', array_merge(
-                                request()->only('marca', 'orden'),
-                                ['categoria' => $categoria]
-                            )) }}">
+                            <a href="{{ route('productos.index', [
+                            'categoria' => $categoria['id'],
+                            'marca' => request('marca'),
+                            'orden' => request('orden')
+                        ]) }}">
                                 Ver todos
                             </a>
                         </li>
-
-                        @foreach ($subcategorias as $subcategoria)
+  @foreach ($categorias as $subcategoria)
+              @if ($subcategoria['padre_id'] == $categoria['id'] && $subcategoria['activo'])
 
                             <li>
-                                <a href="{{ route('productos.index', array_merge(
-                                    request()->only('marca', 'orden'),
-                                    [
-                                        'categoria' => $categoria,
-                                        'subcategoria' => $subcategoria
-                                    ]
-                                )) }}">
+                                <a href="{{ route('productos.index', [
+                                'categoria' => $categoria['nombre'],
+                                'subcategoria' => $subcategoria,
+                                'marca' => request('marca'),
+                                'orden' => request('orden')
+                                ]) }}">
 
-                                    {{ $subcategoria }}
+                                    {{ $subcategoria['nombre'] }}
 
                                 </a>
                             </li>
-
+  @endif
                         @endforeach
 
                     </ul>
 
                 </details>
-
+  @endif
             @endforeach
 
         </aside>

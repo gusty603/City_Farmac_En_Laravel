@@ -297,7 +297,78 @@ return [
 ],
 
 'perfiles' => [
-    'ADMIN',
-    'CLIENTE'
+ [
+        'id' => 1,
+        'nombre' => 'Administrador',
+        'permisos' => [1, 2, 3, 4, 5, 6, 7],
+        'activo' => true
+    ],
+
+    [
+        'id' => 2,
+        'nombre' => 'Gestor de productos',
+        'permisos' => [1, 2, 3, 4],
+        'activo' => true
+    ],
+
+    [
+        'id' => 3,
+        'nombre' => 'Moderador',
+        'permisos' => [1, 5],
+        'activo' => true
+    ],
+
+    [
+        'id' => 4,
+        'nombre' => 'Cliente',
+        'permisos' => [],
+        'activo' => true
+    ]
+
 ],
+
+'permisos' => [
+
+    [
+        'id' => 1,
+        'nombre' => 'Dashboard',
+        'seccion' => 'dashboard'
+    ],
+
+    [
+        'id' => 2,
+        'nombre' => 'Productos',
+        'seccion' => 'productos'
+    ],
+
+    [
+        'id' => 3,
+        'nombre' => 'Categorías',
+        'seccion' => 'categorias'
+    ],
+
+    [
+        'id' => 4,
+        'nombre' => 'Marcas',
+        'seccion' => 'marcas'
+    ],
+
+    [
+        'id' => 5,
+        'nombre' => 'Comentarios',
+        'seccion' => 'comentarios'
+    ],
+
+    [
+        'id' => 6,
+        'nombre' => 'Usuarios',
+        'seccion' => 'usuarios'
+    ],
+
+    [
+        'id' => 7,
+        'nombre' => 'Perfiles',
+        'seccion' => 'perfiles'
+    ]
+]
 ];

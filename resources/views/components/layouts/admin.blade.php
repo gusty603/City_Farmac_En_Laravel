@@ -41,6 +41,8 @@
 
                 <a href="{{ route('admin.comentarios.index') }}">Comentarios</a>
 
+                <a href="{{ route('admin.usuarios.index') }}">Usuarios</a>
+
                 <a href="{{ route('login') }}">
                     Volver al login
                 </a>

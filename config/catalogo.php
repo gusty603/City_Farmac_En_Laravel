@@ -63,7 +63,7 @@ return [
             'nombre' => 'Perfume para Hombre',
             'marca' => 5,
             'precio' => 15500,
-            'imagen' => 'img/productos/perfume-carolina-herrera.avif',
+            'imagen' => 'img/productos/perfume-carolina-herrera-hombre.avif',
              'descripcion' => 'Fragancia masculina elegante y sofisticada, ideal para ocasiones especiales y uso cotidiano.',
             'ranking' => '4',
             'categoria' => 3,

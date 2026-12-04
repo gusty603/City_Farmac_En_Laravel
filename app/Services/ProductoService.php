@@ -5,18 +5,32 @@ namespace App\Services;
 class ProductoService
 {
     public function listarProductos()
-    {
-         $marcas = collect(config('catalogo.marcas'))
-                    ->keyBy('id');
+    {$marcas = collect(config('catalogo.marcas'))
+                ->keyBy('id');
 
-        return collect(config('catalogo.productos'))
-            ->map(function ($producto) use ($marcas) {
+    $categorias = collect(config('catalogo.categorias'))
+                ->keyBy('id');
 
-                $producto['marca_nombre'] =
-                    $marcas->get($producto['marca'])['nombre']
-                    ?? 'Sin marca';
+    return collect(config('catalogo.productos'))
+        ->map(function ($producto) use ($marcas, $categorias) {
 
-                return $producto;
+            // Obtener nombre de la marca
+            $producto['marca_nombre'] =
+                $marcas->get($producto['marca'])['nombre']
+                ?? 'Sin marca';
+
+            // Obtener nombre de la categoría
+            $producto['categoria_nombre'] =
+                $categorias->get($producto['categoria'])['nombre']
+                ?? 'Sin categoría';
+
+            // Obtener nombre de la subcategoría
+            $producto['subcategoria_nombre'] =
+                $categorias->get($producto['subcategoria'])['nombre']
+                ?? 'Sin subcategoría';
+
+            return $producto;
+        
             });
     }
 

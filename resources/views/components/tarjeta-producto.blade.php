@@ -3,10 +3,9 @@
      @props(['producto'])
 
 <article class="tarjeta-producto">
-    <img src="{{ asset($producto['imagen']) }}"
+
+<img src="{{ asset($producto['imagen']) }}"
          alt="{{ $producto['nombre'] }}">
-
-
  <h3>{{ $producto['nombre'] }}</h3>
 
     <p>{{ $producto['marca_nombre'] }}</p>

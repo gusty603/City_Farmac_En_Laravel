@@ -3,14 +3,14 @@
     <section class="detalle-producto">
 
         <div class="informacion-producto">
-
+            
             <h1>{{ $producto['nombre'] }}</h1>
 
-            <p>Marca: {{ $producto['marca'] }}</p>
+            <p>Marca: {{ $producto['marca_nombre'] }}</p>
 
-            <p>Categoría: {{ $producto['categoria'] }}</p>
+            <p>Categoría: {{ $producto['categoria_nombre'] }}</p>
 
-            <p>Subcategoría: {{ $producto['subcategoria'] }}</p>
+            <p>Subcategoría: {{ $producto['subcategoria_nombre'] }}</p>
 
             <p>Ranking: {{ $producto['ranking'] }}/5</p>
 

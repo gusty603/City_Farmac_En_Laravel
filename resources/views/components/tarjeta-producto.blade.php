@@ -6,7 +6,7 @@
 
  <h3>{{ $producto['nombre'] }}</h3>
 
-    <p>{{ $producto['marca'] }}</p>
+    <p>{{ $producto['marca_nombre'] }}</p>
 
     <p>${{ $producto['precio'] }}</p>
 

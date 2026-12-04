@@ -6,14 +6,26 @@ class ProductoService
 {
     public function listarProductos()
     {
-        return collect(config('catalogo.productos'));
+         $marcas = collect(config('catalogo.marcas'))
+                    ->keyBy('id');
+
+        return collect(config('catalogo.productos'))
+            ->map(function ($producto) use ($marcas) {
+
+                $producto['marca_nombre'] =
+                    $marcas->get($producto['marca'])['nombre']
+                    ?? 'Sin marca';
+
+                return $producto;
+            });
     }
 
     public function listarDestacados()
     {
-        return $this->listarProductos()
+       return $this->listarProductos()
                     ->where('destacado', true)
-                    ->take(6);
+                    ->take(6)
+                    ->values();
     }
 
      public function listarCategorias()
